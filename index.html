@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Surprise for Renad ✨</title>
+    <style>
+        :root { --primary-blue: #38bdf8; --dark-bg: #020617; --gold: #ffd700; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body, html { height: 100%; width: 100%; background: var(--dark-bg); overflow: hidden; font-family: 'Cairo', sans-serif; color: white; }
+
+        /* Stars Background */
+        .stars-bg { position: fixed; inset: 0; z-index: -1; background: radial-gradient(circle at bottom, #0f172a 0%, var(--dark-bg) 100%); }
+        .star { position: absolute; background: white; border-radius: 50%; opacity: 0.5; animation: twinkle ease-in-out infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+
+        /* Login Screen */
+        #login-screen { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; background: var(--dark-bg); z-index: 100; }
+        .login-card { background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid var(--primary-blue); border-radius: 20px; padding: 40px 30px; width: 90%; max-width: 380px; text-align: center; }
+        input { width: 100%; padding: 15px; margin: 15px 0; border-radius: 10px; border: 1px solid var(--primary-blue); background: rgba(255,255,255,0.1); color: white; text-align: center; font-size: 1.1rem; outline: none; }
+        .btn-unlock { width: 100%; padding: 15px; border-radius: 10px; border: none; background: var(--primary-blue); color: white; font-weight: bold; font-size: 1.1rem; cursor: pointer; }
+
+        /* Main Content */
+        #main-content { display: none; height: 100vh; flex-direction: column; justify-content: space-around; align-items: center; padding: 20px; opacity: 0; transition: opacity 1s; position: relative; }
+
+        /* Genie 3D */
+        .genie-container { position: absolute; top: 8%; right: 5%; width: 130px; perspective: 1000px; }
+        .genie-img { width: 100%; animation: genieFloat 4s infinite ease-in-out; transform-style: preserve-3d; }
+        @keyframes genieFloat { 0%, 100% { transform: translateY(0) rotateY(0deg); } 50% { transform: translateY(-20px) rotateY(20deg); } }
+
+        /* Lyrics */
+        .lyrics-container { display: flex; flex-direction: column; gap: 8px; margin-top: 50px; }
+        .lyric-line { font-size: 1.1rem; font-weight: bold; color: #4b5563; transition: all 0.5s ease; text-align: center; }
+        .lyric-line.active { color: var(--primary-blue); text-shadow: 0 0 15px var(--primary-blue); transform: scale(1.1); }
+
+        /* Lamp */
+        .lamp-container { position: relative; width: 200px; touch-action: none; transition: all 0.8s ease; }
+        .lamp-img { width: 100%; filter: drop-shadow(0 0 15px var(--gold)); }
+
+        /* Final Message & Reset Button */
+        #final-wrap { display: none; flex-direction: column; align-items: center; gap: 20px; width: 90%; animation: fadeIn 1.5s; }
+        #final-msg { font-size: 1.1rem; line-height: 1.7; border-right: 5px solid var(--gold); padding: 20px; background: rgba(255,255,255,0.05); border-radius: 15px; text-align: center; }
+        .btn-reset { padding: 12px 25px; border-radius: 50px; border: 1px solid var(--gold); background: transparent; color: var(--gold); font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-reset:hover { background: var(--gold); color: black; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="stars-bg" id="stars-container"></div>
+    <audio id="audio" loop><source src="https://files.catbox.moe/3x0al8.mp3"></audio>
+
+    <div id="login-screen">
+        <div class="login-card">
+            <h2 style="color:var(--gold); margin-bottom:10px;">اكتبي تاريخنا يا روحي ❤️</h2>
+            <input type="text" id="pass" placeholder="15/12/2025">
+            <button class="btn-unlock" onclick="unlock()">انتي لسه هتفكري 😂❤️</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="genie-container">
+            <img src="https://files.catbox.moe/z9lpmv.png" class="genie-img">
+        </div>
+        
+        <div class="lyrics-container" id="lyrics-box">
+            <span id="l1" class="lyric-line">ورجعيني لحلاوه البدايات</span>
+            <span id="l2" class="lyric-line">نعيد ونزود الحكايات</span>
+            <span id="l3" class="lyric-line">واشوفها واقفه قدامي</span>
+            <span id="l4" class="lyric-line">وسمعيني صوتها مره كمان</span>
+            <span id="l5" class="lyric-line">جيبيها صدفه في الاحلام</span>
+            <span id="l6" class="lyric-line">واخدها في حضني من تاني</span>
+        </div>
+
+        <div class="lamp-container" id="lamp-box" ontouchmove="startAction()" onmousedown="startAction()">
+            <img src="https://files.catbox.moe/898v62.png" class="lamp-img" id="lamp-img">
+            <p style="color:var(--gold); font-size:0.8rem; margin-top:10px; text-align:center;">ادعكي المصباح 🧞‍♂️</p>
+        </div>
+
+        <div id="final-wrap">
+            <div id="final-msg">
+                مش بقالنا كتير مع بعض يروحي بس والله احلي ايام حياتي معكي ربنا يعلم بحبك ازاي يا حبيبتي وكل رمضان واحنا سوا وكل سنه وانتي طيبه يا اغلي ريناد ف الدنيا كلها بحبك😍❤️
+            </div>
+            <button class="btn-reset" onclick="resetMagic()">أعيدي السحر ✨</button>
+        </div>
+    </div>
+
+    <script>
+        // خلفية النجوم
+        for (let i = 0; i < 40; i++) {
+            let star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + 'vw'; star.style.top = Math.random() * 100 + 'vh';
+            star.style.width = star.style.height = Math.random() * 2 + 1 + 'px';
+            star.style.animationDuration = Math.random() * 2 + 2 + 's';
+            document.getElementById('stars-container').appendChild(star);
+        }
+
+        let musicStarted = false;
+        let rubs = 0;
+        let finished = false;
+        let lyricInterval;
+
+        function unlock() {
+            if(document.getElementById('pass').value === "15/12/2025") {
+                document.getElementById('login-screen').style.display = 'none';
+                const main = document.getElementById('main-content');
+                main.style.display = 'flex';
+                setTimeout(() => main.style.opacity = '1', 50);
+            } else { alert("الكود غلط يا روحي! 🤪"); }
+        }
+
+        function startAction() {
+            if(finished) return;
+            if(!musicStarted) {
+                musicStarted = true;
+                document.getElementById('audio').play();
+                startLyrics();
+            }
+            rubs++;
+            document.getElementById('lamp-img').style.transform = `rotate(${rubs % 2 === 0 ? 5 : -5}deg)`;
+            if(rubs > 35) {
+                finished = true;
+                hideLamp();
+            }
+        }
+
+        function hideLamp() {
+            document.getElementById('lamp-box').style.opacity = '0';
+            document.getElementById('lyrics-box').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('lamp-box').style.display = 'none';
+                document.getElementById('lyrics-box').style.display = 'none';
+                document.getElementById('final-wrap').style.display = 'flex';
+            }, 800);
+        }
+
+        function resetMagic() {
+            // ريست لكل حاجة
+            finished = false;
+            musicStarted = false;
+            rubs = 0;
+            document.getElementById('audio').pause();
+            document.getElementById('audio').currentTime = 0;
+            clearInterval(lyricInterval);
+            
+            document.getElementById('final-wrap').style.display = 'none';
+            document.getElementById('lamp-box').style.display = 'block';
+            document.getElementById('lyrics-box').style.display = 'flex';
+            
+            setTimeout(() => {
+                document.getElementById('lamp-box').style.opacity = '1';
+                document.getElementById('lyrics-box').style.opacity = '1';
+                document.querySelectorAll('.lyric-line').forEach(l => l.classList.remove('active'));
+            }, 100);
+        }
+
+        function startLyrics() {
+            const timings = [1200, 5200, 9500, 13800, 18200, 22500];
+            const lines = document.querySelectorAll('.lyric-line');
+            
+            const run = () => {
+                timings.forEach((ms, i) => {
+                    setTimeout(() => {
+                        if(finished || !musicStarted) return;
+                        lines.forEach(l => l.classList.remove('active'));
+                        if(lines[i]) lines[i].classList.add('active');
+                    }, ms);
+                });
+            };
+            run();
+            lyricInterval = setInterval(run, 26500);
+        }
+    </script>
+</body>
+</html>
